@@ -1,7 +1,7 @@
 services:
   - type: web
     name: fortune-gems-fl
-    env: node
+    runtime: node
     plan: free
     buildCommand: npm install
     startCommand: npm start
@@ -10,8 +10,6 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: SITE_URL
-        value: https://fortune-gems-fl.onrender.com
       - key: SESSION_SECRET
         generateValue: true
       - key: DB_PATH

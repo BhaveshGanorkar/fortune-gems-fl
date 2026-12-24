@@ -50,7 +50,8 @@ app.use(attachUser);
 // Helpers
 // ─────────────────────────────────────────────────────────────────────────────
 function getSiteUrl(req) {
-  if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/+$/, '');
+  const configured = process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL;
+  if (configured) return configured.replace(/\/+$/, '');
   const proto = req.headers['x-forwarded-proto'] || req.protocol || 'http';
   return `${proto}://${req.get('host')}`;
 }
