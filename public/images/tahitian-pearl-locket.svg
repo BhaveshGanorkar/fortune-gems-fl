@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Tahitian Peacock Pearl Locket">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="65%"><stop offset="0%" stop-color="#261347"/><stop offset="55%" stop-color="#0d061a"/><stop offset="100%" stop-color="#040208"/></radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff0b5"/><stop offset="35%" stop-color="#d4af37"/><stop offset="72%" stop-color="#9e7418"/><stop offset="100%" stop-color="#f7df8d"/></linearGradient>
+    <radialGradient id="tahitian" cx="34%" cy="30%" r="70%"><stop offset="0%" stop-color="#a7f3d0"/><stop offset="22%" stop-color="#34d399"/><stop offset="48%" stop-color="#4c1d95"/><stop offset="74%" stop-color="#1e1b4b"/><stop offset="100%" stop-color="#020617"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <path d="M180,0 Q262,135 288,168 M420,0 Q338,135 312,168" fill="none" stroke="url(#gold)" stroke-width="4" stroke-dasharray="6 4"/>
+  <!-- Crescent Gold Frame -->
+  <path d="M300,174 A165,165 0 1,0 442,424 A132,132 0 1,1 300,174 Z" fill="url(#gold)"/>
+  <circle cx="300" cy="346" r="142" fill="none" stroke="url(#gold)" stroke-width="1.8" stroke-dasharray="4 7" opacity="0.65"/>
+  <!-- Peacock Tahitian Pearl -->
+  <circle cx="308" cy="356" r="102" fill="url(#tahitian)"/>
+  <ellipse cx="272" cy="316" rx="34" ry="22" transform="rotate(-32 272 316)" fill="#ecfdf5" opacity="0.46"/>
+  <ellipse cx="348" cy="396" rx="36" ry="18" transform="rotate(-24 348 396)" fill="#a855f7" opacity="0.35"/>
+  <g fill="#fce79c" filter="url(#glow)">
+    <path d="M262,286 L266,298 L278,302 L266,306 L262,318 L258,306 L246,302 L258,298 Z"/>
+    <path d="M412,216 L414,224 L422,226 L414,228 L412,236 L410,228 L402,226 L410,224 Z"/>
+    <circle cx="152" cy="240" r="2.2" opacity="0.8"/><circle cx="445" cy="450" r="2.5" opacity="0.7"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Royal Almandine Garnet Ring">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="65%"><stop offset="0%" stop-color="#3a1339"/><stop offset="55%" stop-color="#130619"/><stop offset="100%" stop-color="#050208"/></radialGradient>
+    <radialGradient id="aura" cx="50%" cy="45%" r="36%"><stop offset="0%" stop-color="#be123c" stop-opacity="0.45"/><stop offset="55%" stop-color="#6d28d9" stop-opacity="0.16"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff0b5"/><stop offset="38%" stop-color="#d4af37"/><stop offset="72%" stop-color="#986d15"/><stop offset="100%" stop-color="#fae396"/></linearGradient>
+    <radialGradient id="garnet" cx="38%" cy="32%" r="72%"><stop offset="0%" stop-color="#fda4af"/><stop offset="26%" stop-color="#be123c"/><stop offset="64%" stop-color="#881337"/><stop offset="100%" stop-color="#3b071e"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="285" r="240" fill="url(#aura)"/>
+  <ellipse cx="300" cy="376" rx="142" ry="92" fill="none" stroke="url(#gold)" stroke-width="25"/>
+  <!-- Cushion Halo -->
+  <rect x="206" y="176" width="188" height="196" rx="48" fill="url(#gold)"/>
+  <rect x="220" y="190" width="160" height="168" rx="40" fill="url(#garnet)"/>
+  <polygon points="300,206 352,248 352,302 300,344 248,302 248,248" fill="#fb7185" opacity="0.28"/>
+  <path d="M242,212 Q284,186 322,206 L282,256 Z" fill="#ffffff" opacity="0.34"/>
+  <!-- Halo Diamonds -->
+  <g fill="#f8fafc" filter="url(#glow)">
+    <circle cx="242" cy="196" r="5"/><circle cx="358" cy="196" r="5"/><circle cx="242" cy="352" r="5"/><circle cx="358" cy="352" r="5"/>
+    <circle cx="300" cy="184" r="5"/><circle cx="300" cy="364" r="5"/>
+  </g>
+  <g fill="#fce79c" filter="url(#glow)">
+    <path d="M266,220 L270,234 L284,238 L270,242 L266,256 L262,242 L248,238 L262,234 Z"/>
+    <circle cx="440" cy="225" r="2.2" opacity="0.8"/><circle cx="160" cy="400" r="2.4" opacity="0.7"/>
+  </g>
+</svg>

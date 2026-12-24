@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Australian Fire Opal Locket">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="65%"><stop offset="0%" stop-color="#2c1650"/><stop offset="55%" stop-color="#110824"/><stop offset="100%" stop-color="#05020a"/></radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff0b5"/><stop offset="35%" stop-color="#d4af37"/><stop offset="72%" stop-color="#9e7418"/><stop offset="100%" stop-color="#f7df8d"/></linearGradient>
+    <radialGradient id="opal" cx="40%" cy="35%" r="68%"><stop offset="0%" stop-color="#fefce8"/><stop offset="28%" stop-color="#a5f3fc"/><stop offset="55%" stop-color="#d8b4fe"/><stop offset="80%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#fde68a"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <path d="M185,0 Q265,140 292,175 M415,0 Q335,140 308,175" fill="none" stroke="url(#gold)" stroke-width="4" stroke-dasharray="6 4"/>
+  <ellipse cx="300" cy="186" rx="16" ry="22" fill="none" stroke="url(#gold)" stroke-width="9"/>
+  <!-- Teardrop Gold Filigree -->
+  <path d="M300,206 C380,280 416,356 416,404 C416,466 364,514 300,514 C236,514 184,466 184,404 C184,356 220,280 300,206 Z" fill="url(#gold)"/>
+  <path d="M300,224 C368,290 398,358 398,402 C398,456 354,496 300,496 C246,496 202,456 202,402 C202,358 232,290 300,224 Z" fill="url(#opal)"/>
+  <!-- Iridescent Fire Flashes -->
+  <g filter="url(#glow)" opacity="0.65">
+    <ellipse cx="268" cy="368" rx="34" ry="18" transform="rotate(-24 268 368)" fill="#f472b6"/>
+    <ellipse cx="332" cy="404" rx="40" ry="20" transform="rotate(18 332 404)" fill="#34d399"/>
+    <ellipse cx="298" cy="316" rx="28" ry="16" fill="#60a5fa"/>
+    <ellipse cx="288" cy="446" rx="30" ry="14" transform="rotate(-12 288 446)" fill="#fde047"/>
+  </g>
+  <path d="M254,322 Q290,264 316,294 L276,374 Z" fill="#ffffff" opacity="0.52"/>
+  <g fill="#fce79c" filter="url(#glow)">
+    <path d="M268,302 L272,315 L285,319 L272,323 L268,336 L264,323 L251,319 L264,315 Z"/>
+    <circle cx="436" cy="290" r="2.2" opacity="0.75"/><circle cx="155" cy="420" r="2.5" opacity="0.7"/>
+  </g>
+</svg>

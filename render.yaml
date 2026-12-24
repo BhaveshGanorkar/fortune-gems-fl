@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: fortune-gems-fl
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SITE_URL
+        value: https://fortune-gems-fl.onrender.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: ./data/fortune_gems.db
+    # Optional: Upgrade plan to attach a persistent disk for SQLite data across redeploys:
+    # disk:
+    #   name: fortune-gems-data
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1

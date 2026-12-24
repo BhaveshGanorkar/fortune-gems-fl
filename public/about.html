@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Story, Authenticity & Contact | Fortune Gems (FL)</title>
+  <meta name="description" content="Learn about Fortune Gems (FL)'s heritage, ethical gemstone sourcing, natural pearl certification, and reach our celestial jewelry concierge." />
+  <meta name="keywords" content="about fortune gems FL, ethical gemstone sourcing, natural pearl certification, contact fortune gems" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
+    <section class="text-center max-w-3xl mx-auto">
+      <div class="gold-divider text-amber-300 text-xs uppercase tracking-[0.26em] mb-3">Our Heritage</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold gold-text">Where Ancient Lore Meets Celestial Craft</h1>
+      <p class="font-editorial text-xl sm:text-2xl italic text-purple-100/85 mt-4 leading-relaxed">
+        Founded on the timeless belief that every pearl and precious stone carries a unique story, Fortune Gems (FL) curates heirloom lockets and rings imbued with beauty, trust, and mystery.
+      </p>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-6">
+      <div class="mystic-card rounded-2xl p-7">
+        <div class="text-2xl text-amber-300 mb-3">◈</div>
+        <h2 class="font-display text-lg text-amber-200 mb-2">Ethical &amp; Direct Origins</h2>
+        <p class="text-sm text-purple-200/80 leading-relaxed">From Ratnapura sapphires and Muzo emeralds to Ise-Shima Akoya pearls and Tuamotu black pearls, we source responsibly with full disclosure.</p>
+      </div>
+      <div class="mystic-card rounded-2xl p-7">
+        <div class="text-2xl text-amber-300 mb-3">☾</div>
+        <h2 class="font-display text-lg text-amber-200 mb-2">Artisanal 18k Filigree</h2>
+        <p class="text-sm text-purple-200/80 leading-relaxed">Every setting is cast in solid 925 sterling silver finished in thick 18k antique gold vermeil, engineered to cradle gemstones with open-backed light flow.</p>
+      </div>
+      <div class="mystic-card rounded-2xl p-7">
+        <div class="text-2xl text-amber-300 mb-3">✧</div>
+        <h2 class="font-display text-lg text-amber-200 mb-2">Signed FL Certification</h2>
+        <p class="text-sm text-purple-200/80 leading-relaxed">Each piece arrives in a royal purple velvet sanctum box with its individual FL Authenticity Card detailing species, origin, and moon-charging rituals.</p>
+      </div>
+    </section>
+
+    <section id="contact" class="grid lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="text-xs uppercase tracking-[0.24em] text-amber-300">Concierge</span>
+        <h2 class="font-display text-3xl font-bold gold-text">Speak With Our Gemologists</h2>
+        <p class="text-sm text-purple-200/80 leading-relaxed">Seeking advice on your zodiac birthstone, ring sizing, custom gift notes, or wholesale collector inquiries? Send us a scroll below.</p>
+        <div class="space-y-2 text-sm text-purple-100/85 pt-3">
+          <p><strong class="text-amber-300">Email:</strong> concierge@fortunegems-fl.example</p>
+          <p><strong class="text-amber-300">Sanctum:</strong> 777 Celestial Avenue, New York, NY 10001</p>
+          <p><strong class="text-amber-300">Hours:</strong> Mon – Sat, 9:00 AM – 7:00 PM EST</p>
+        </div>
+      </div>
+      <form id="contact-form" class="lg:col-span-7 mystic-card rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <input type="text" id="ct-name" required placeholder="Your Name" class="fg-input text-sm" />
+          <input type="email" id="ct-email" required placeholder="Your Email" class="fg-input text-sm" />
+        </div>
+        <input type="text" id="ct-subject" required placeholder="Subject (e.g. Zodiac Recommendation)" class="fg-input text-sm" />
+        <textarea id="ct-msg" rows="4" required placeholder="Write your message here…" class="fg-input text-sm"></textarea>
+        <button type="submit" class="btn-gold px-8 py-3.5 rounded-full text-xs uppercase tracking-widest">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await FG.api('/api/contact', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('ct-name').value.trim(),
+            email: document.getElementById('ct-email').value.trim(),
+            subject: document.getElementById('ct-subject').value.trim(),
+            message: document.getElementById('ct-msg').value.trim(),
+          }),
+        });
+        FG.toast(res.message, 'success');
+        e.target.reset();
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

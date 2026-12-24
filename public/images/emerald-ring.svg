@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Imperial Emerald Prosperity Ring">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="48%" r="65%"><stop offset="0%" stop-color="#22133e"/><stop offset="55%" stop-color="#0d071b"/><stop offset="100%" stop-color="#05020a"/></radialGradient>
+    <radialGradient id="aura" cx="50%" cy="46%" r="36%"><stop offset="0%" stop-color="#10b981" stop-opacity="0.38"/><stop offset="55%" stop-color="#6d28d9" stop-opacity="0.14"/><stop offset="100%" stop-color="transparent"/></radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff2be"/><stop offset="38%" stop-color="#d4af37"/><stop offset="72%" stop-color="#986d15"/><stop offset="100%" stop-color="#fae396"/></linearGradient>
+    <linearGradient id="em" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="30%" stop-color="#059669"/><stop offset="70%" stop-color="#065f46"/><stop offset="100%" stop-color="#022c22"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="600" height="600" fill="url(#bg)"/>
+  <circle cx="300" cy="295" r="240" fill="url(#aura)"/>
+  <!-- Ring Band -->
+  <ellipse cx="300" cy="368" rx="145" ry="96" fill="none" stroke="url(#gold)" stroke-width="26"/>
+  <ellipse cx="300" cy="368" rx="133" ry="84" fill="none" stroke="#5b3f08" stroke-width="3" opacity="0.7"/>
+  <!-- Side Diamonds -->
+  <g fill="#f8fafc" filter="url(#glow)">
+    <polygon points="186,282 204,264 216,286 198,304"/>
+    <polygon points="414,282 396,264 384,286 402,304"/>
+  </g>
+  <!-- Gold Bezel Octagon -->
+  <polygon points="244,174 356,174 388,208 388,332 356,366 244,366 212,332 212,208" fill="url(#gold)"/>
+  <!-- Emerald Step Cut -->
+  <polygon points="252,188 348,188 374,216 374,324 348,352 252,352 226,324 226,216" fill="url(#em)"/>
+  <polygon points="266,208 334,208 352,226 352,314 334,332 266,332 248,314 248,226" fill="#10b981" opacity="0.5"/>
+  <polygon points="280,226 320,226 330,238 330,302 320,314 280,314 270,302 270,238" fill="#6ee7b7" opacity="0.34"/>
+  <!-- Prongs -->
+  <g fill="url(#gold)">
+    <circle cx="238" cy="196" r="10"/><circle cx="362" cy="196" r="10"/><circle cx="238" cy="344" r="10"/><circle cx="362" cy="344" r="10"/>
+  </g>
+  <!-- Reflection & Sparkle -->
+  <path d="M242,202 L292,190 L264,256 Z" fill="#ffffff" opacity="0.35"/>
+  <g fill="#fce79c" filter="url(#glow)">
+    <path d="M266,204 L270,218 L284,222 L270,226 L266,240 L262,226 L248,222 L262,218 Z"/>
+    <circle cx="152" cy="198" r="2.5" opacity="0.75"/><circle cx="445" cy="190" r="2" opacity="0.8"/><circle cx="458" cy="430" r="2.4" opacity="0.7"/>
+  </g>
+</svg>

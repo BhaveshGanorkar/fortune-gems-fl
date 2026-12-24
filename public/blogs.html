@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Celestial Journal — Gemstone, Pearl & Astrology Guides | Fortune Gems (FL)</title>
+  <meta name="description" content="Explore expert guides on lucky fortune gemstones, natural pearl lockets, Vedic zodiac astrology birthstones, cleansing rituals, and spotting real vs fake precious gems." />
+  <meta name="keywords" content="gemstone blog, fortune gems guides, natural pearl buying guide, zodiac birthstone chart, how to cleanse crystals, real vs fake gemstones" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="text-center max-w-3xl mx-auto mb-12">
+      <div class="gold-divider text-amber-300 text-xs uppercase tracking-[0.26em] mb-3">Wisdom &amp; Lore</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold gold-text">The Celestial Journal</h1>
+      <p class="text-sm sm:text-base text-purple-200/80 mt-3">In-depth articles crafted by gemologists and astrology historians to guide your journey with lucky stones and natural pearls.</p>
+    </div>
+
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-10">
+      <div id="blog-cats" class="flex flex-wrap justify-center gap-2">
+        <button type="button" data-cat="All" class="b-cat px-4 py-2 rounded-full text-xs font-semibold bg-amber-400 text-[#0b0616]">All Guides</button>
+        <button type="button" data-cat="Prosperity Stones" class="b-cat px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100 hover:bg-amber-400/15">Prosperity Stones</button>
+        <button type="button" data-cat="Natural Pearls" class="b-cat px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100 hover:bg-amber-400/15">Natural Pearls</button>
+        <button type="button" data-cat="Zodiac Astrology" class="b-cat px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100 hover:bg-amber-400/15">Zodiac Astrology</button>
+        <button type="button" data-cat="Care & Rituals" class="b-cat px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100 hover:bg-amber-400/15">Care &amp; Rituals</button>
+        <button type="button" data-cat="Buying Guides" class="b-cat px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100 hover:bg-amber-400/15">Buying Guides</button>
+      </div>
+      <input type="text" id="blog-search" placeholder="Search articles…" class="fg-input sm:!w-64 text-xs !py-2.5 rounded-full" />
+    </div>
+
+    <div id="blogs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    let activeCat = 'All';
+    let timer = null;
+
+    async function loadBlogs() {
+      const q = new URLSearchParams();
+      if (activeCat !== 'All') q.set('category', activeCat);
+      const s = document.getElementById('blog-search').value.trim();
+      if (s) q.set('search', s);
+
+      const grid = document.getElementById('blogs-grid');
+      try {
+        const res = await FG.api(`/api/blogs?${q.toString()}`);
+        const blogs = res.blogs || [];
+        if (!blogs.length) {
+          grid.innerHTML = `<div class="col-span-full mystic-card rounded-2xl p-12 text-center text-purple-200/80">No guides found for that filter.</div>`;
+          return;
+        }
+        grid.innerHTML = blogs.map(b => `
+          <article class="mystic-card tilt-card rounded-2xl overflow-hidden flex flex-col h-full group reveal">
+            <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" class="block h-56 overflow-hidden bg-purple-950 relative">
+              <img src="${FG.escapeHtml(b.cover_image)}" alt="${FG.escapeHtml(b.title)}" loading="lazy" onerror="FG.imgFallback(this)" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#0b0616]/85 border border-amber-400/40 text-amber-200">${FG.escapeHtml(b.category)}</span>
+            </a>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-[11px] text-purple-200/65 mb-2">
+                <span>${FG.escapeHtml(b.published_at)}</span>
+                <span class="text-amber-300/90">${FG.escapeHtml(b.read_time)}</span>
+              </div>
+              <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" class="font-display text-lg font-semibold text-amber-50 group-hover:text-amber-300 transition leading-snug mb-2">
+                ${FG.escapeHtml(b.title)}
+              </a>
+              <p class="text-xs text-purple-200/80 leading-relaxed flex-1 mb-4">${FG.escapeHtml(b.excerpt)}</p>
+              <div class="pt-3 border-t border-amber-400/15 flex items-center justify-between text-xs">
+                <span class="text-purple-200/65 truncate max-w-[170px]">${FG.escapeHtml(b.author)}</span>
+                <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" class="text-amber-300 font-semibold hover:underline shrink-0">Read →</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+        FG.observeNewReveals();
+      } catch (err) {
+        grid.innerHTML = `<div class="col-span-full text-center text-rose-300">${FG.escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    document.querySelectorAll('.b-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('.b-cat').forEach(b => {
+          b.className = 'b-cat px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100 hover:bg-amber-400/15';
+        });
+        btn.className = 'b-cat px-4 py-2 rounded-full text-xs font-semibold bg-amber-400 text-[#0b0616]';
+        loadBlogs();
+      });
+    });
+
+    document.getElementById('blog-search').addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(loadBlogs, 250);
+    });
+
+    window.addEventListener('fg:ready', loadBlogs);
+  </script>
+</body>
+</html>

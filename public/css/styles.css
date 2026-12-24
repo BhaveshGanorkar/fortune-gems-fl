@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Fortune Gems (FL) — Luxury Mystical Design System & Animations
+   Palette: Midnight Black · Deep Royal Purple · Antique Imperial Gold · Pearl Ivory
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #05030b;
+  --bg-midnight: #0b0616;
+  --bg-plum: #160a2a;
+  --bg-royal: #2a124d;
+  --purple-glow: #7c3aed;
+  --gold-light: #fce79c;
+  --gold-core: #d4af37;
+  --gold-deep: #9e7418;
+  --pearl-ivory: #f8f3e9;
+  --text-muted: #b8adc9;
+  --border-gold: rgba(212, 175, 55, 0.25);
+  --border-gold-strong: rgba(212, 175, 55, 0.55);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: var(--pearl-ivory);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 10%, rgba(76, 29, 149, 0.28), transparent 60%),
+    radial-gradient(ellipse 70% 45% at 85% 30%, rgba(124, 58, 237, 0.16), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 50% 90%, rgba(212, 175, 55, 0.08), transparent 60%),
+    var(--bg-obsidian);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Helpers */
+.font-display {
+  font-family: 'Cinzel', Georgia, serif;
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Shimmering Metallic Gold Text */
+.gold-text {
+  background: linear-gradient(110deg, #e0bd5a 0%, #fff2be 28%, #d4af37 52%, #b0841f 75%, #f7e197 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 7s linear infinite;
+}
+
+@keyframes goldShimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 220% center; }
+}
+
+/* Celestial Background Canvas */
+#celestial-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+}
+
+/* Mystical Glass Cards */
+.mystic-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(28, 14, 52, 0.72), rgba(10, 6, 20, 0.88));
+  border: 1px solid var(--border-gold);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease,
+              box-shadow 0.45s ease;
+  overflow: hidden;
+}
+
+.mystic-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 175, 55, 0.14),
+    rgba(124, 58, 237, 0.06) 35%,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.mystic-card:hover::before {
+  opacity: 1;
+}
+
+.mystic-card:hover {
+  border-color: var(--border-gold-strong);
+  box-shadow:
+    0 18px 46px -14px rgba(0, 0, 0, 0.75),
+    0 0 28px -6px rgba(212, 175, 55, 0.28),
+    0 0 42px -12px rgba(124, 58, 237, 0.35);
+}
+
+.tilt-card:hover {
+  transform: translateY(-6px) scale(1.012);
+}
+
+/* Imperial Gold Buttons with Light Sweep */
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #f3d77f 0%, #d4af37 48%, #a67c1b 100%);
+  color: #0b0616;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.35s ease, filter 0.3s ease;
+  box-shadow: 0 8px 26px -6px rgba(212, 175, 55, 0.55);
+}
+
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.65s ease;
+}
+
+.btn-gold:hover::after {
+  left: 165%;
+}
+
+.btn-gold:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px -4px rgba(212, 175, 55, 0.72);
+  filter: brightness(1.06);
+}
+
+.btn-ghost-gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  color: #fce79c;
+  background: rgba(28, 14, 52, 0.45);
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.btn-ghost-gold:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: #fce79c;
+  color: #fff6d6;
+  transform: translateY(-2px);
+  box-shadow: 0 0 22px -4px rgba(212, 175, 55, 0.45);
+}
+
+/* Header Glassmorphism */
+.site-header {
+  background: rgba(6, 3, 12, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(6, 3, 12, 0.94);
+  border-bottom-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 10px 36px rgba(0, 0, 0, 0.65);
+}
+
+/* Floating Levitation Animation */
+.float-slow {
+  animation: floatSlow 6.5s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-11px); }
+}
+
+/* Rotating Halo Ring */
+.orbit-slow {
+  animation: orbitSpin 38s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Soft Pulse Glow */
+.aura-pulse {
+  animation: auraPulse 4.5s ease-in-out infinite;
+}
+
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.48; transform: scale(1); }
+  50% { opacity: 0.88; transform: scale(1.07); }
+}
+
+/* Scroll Reveal Choreography */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ornamental Gold Divider */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: '';
+  height: 1px;
+  width: 64px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.75), transparent);
+}
+
+/* Product Image Glow Frame */
+.gem-frame {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #251145 0%, #0a0515 100%);
+}
+
+.gem-frame img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.45s ease;
+}
+
+.mystic-card:hover .gem-frame img {
+  transform: scale(1.08);
+  filter: brightness(1.06) saturate(1.08);
+}
+
+/* Custom Inputs */
+.fg-input {
+  width: 100%;
+  background: rgba(11, 6, 22, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  color: #f8f3e9;
+  border-radius: 0.65rem;
+  padding: 0.72rem 1rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.fg-input:focus {
+  border-color: #d4af37;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.16);
+}
+
+.fg-input::placeholder {
+  color: #84789a;
+}
+
+/* Toast Notifications */
+#toast-container {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  max-width: 360px;
+}
+
+.fg-toast {
+  background: linear-gradient(135deg, rgba(26, 12, 48, 0.96), rgba(10, 5, 19, 0.98));
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  color: #f8f3e9;
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.85rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75), 0 0 24px -6px rgba(212, 175, 55, 0.35);
+  animation: toastSlideIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(30px) scale(0.95); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* Reading Progress Bar (Blogs) */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7c3aed, #d4af37, #fce79c);
+  width: 0%;
+  z-index: 80;
+  transition: width 0.1s linear;
+}
+
+/* Blog Prose Styling */
+.blog-prose h2 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: #fce79c;
+  font-size: 1.65rem;
+  margin-top: 2.25rem;
+  margin-bottom: 0.85rem;
+  line-height: 1.3;
+}
+
+.blog-prose h3 {
+  font-family: 'Cinzel', Georgia, serif;
+  color: #e6c66a;
+  font-size: 1.2rem;
+  margin-top: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+
+.blog-prose p {
+  color: #dfd6ec;
+  line-height: 1.85;
+  margin-bottom: 1.15rem;
+  font-size: 1.04rem;
+}
+
+.blog-prose ul, .blog-prose ol {
+  color: #dfd6ec;
+  padding-left: 1.5rem;
+  margin-bottom: 1.35rem;
+  line-height: 1.8;
+}
+
+.blog-prose ul { list-style-type: disc; }
+.blog-prose ol { list-style-type: decimal; }
+.blog-prose li { margin-bottom: 0.45rem; }
+.blog-prose strong { color: #fce79c; font-weight: 600; }
+.blog-prose a { color: #f3d77f; text-decoration: underline; text-underline-offset: 4px; }
+.blog-prose a:hover { color: #fff6d1; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-track { background: #07040e; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4c1d95, #b0841f);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #6d28d9, #d4af37); }
+
+/* Slide-over Drawer */
+.drawer-panel {
+  transform: translateX(100%);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.drawer-panel.open {
+  transform: translateX(0);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .gold-text, .float-slow, .orbit-slow, .aura-pulse { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .mystic-card, .btn-gold, .gem-frame img { transition: none; }
+}

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account — Sign In & Register | Fortune Gems (FL)</title>
+  <meta name="description" content="Sign in or create your Fortune Gems (FL) account to manage orders, save your shipping details, and exercise GDPR data rights." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <!-- Guest Auth View -->
+    <section id="auth-view" class="max-w-lg mx-auto mystic-card rounded-3xl p-7 sm:p-10 border border-amber-400/35">
+      <div class="text-center mb-7">
+        <img src="/images/logo.svg" alt="Fortune Gems FL" class="w-14 h-14 mx-auto mb-3" />
+        <h1 class="font-display text-2xl sm:text-3xl font-bold gold-text">Sanctum Access</h1>
+        <p class="text-xs text-purple-200/75 mt-1">Sign in with Email &amp; Password or create your collector profile.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-full bg-purple-950/70 border border-amber-400/20 mb-6">
+        <button type="button" id="tab-login" class="py-2 rounded-full text-xs font-semibold bg-amber-400 text-[#0b0616] transition">Sign In</button>
+        <button type="button" id="tab-register" class="py-2 rounded-full text-xs font-semibold text-purple-200 transition">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-4">
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">Email Address</label>
+          <input type="email" id="login-email" required placeholder="you@example.com" class="fg-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" class="fg-input text-sm" />
+        </div>
+        <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-xs uppercase tracking-widest">Enter Sanctum</button>
+        <p class="text-[11px] text-purple-200/65 text-center pt-2">Demo Customer: <span class="text-amber-200">elara.vance@example.com</span> / <span class="text-amber-200">fortune123</span><br/>Admin Login: <span class="text-amber-200">admin@gmail.com</span> / <span class="text-amber-200">admin123</span></p>
+      </form>
+
+      <!-- Register Form (Name, Email, Contact, Address, Password — SHA1 on BE) -->
+      <form id="register-form" class="hidden space-y-3.5">
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">Full Name</label>
+          <input type="text" id="reg-name" required placeholder="e.g. Elena Rostova" class="fg-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">Email Address</label>
+          <input type="email" id="reg-email" required placeholder="you@example.com" class="fg-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">Contact Number</label>
+          <input type="tel" id="reg-contact" required placeholder="+1-555-0192" class="fg-input text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">Shipping Address</label>
+          <textarea id="reg-address" rows="2" required placeholder="Street, Apartment, City, State, Postal Code" class="fg-input text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs text-amber-200 mb-1">Password (min 6 chars)</label>
+          <input type="password" id="reg-password" required minlength="6" placeholder="Create a secure password" class="fg-input text-sm" />
+        </div>
+        <label class="flex items-start gap-2 text-[11px] text-purple-200/75 cursor-pointer pt-1">
+          <input type="checkbox" required class="mt-0.5 accent-amber-400" />
+          <span>I accept the <a href="/terms.html" class="text-amber-300 underline">Terms &amp; Conditions</a>, <a href="/privacy.html" class="text-amber-300 underline">Privacy Policy</a>, and GDPR data processing notice.</span>
+        </label>
+        <button type="submit" class="btn-gold w-full py-3.5 rounded-full text-xs uppercase tracking-widest">Create Collector Account</button>
+      </form>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="dashboard-view" class="hidden space-y-8">
+      <div class="mystic-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-amber-400/35">
+        <div>
+          <span class="text-xs uppercase tracking-[0.22em] text-amber-300">Blessed Collector</span>
+          <h1 id="dash-name" class="font-display text-2xl sm:text-3xl font-bold gold-text mt-1">Welcome</h1>
+          <p id="dash-email" class="text-sm text-purple-200/75"></p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <a id="dash-admin-btn" href="/admin.html" class="hidden btn-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">Open Admin Console</a>
+          <button type="button" onclick="FG.logout()" class="btn-ghost-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Profile Editor -->
+        <div class="lg:col-span-5 space-y-6">
+          <form id="profile-form" class="mystic-card rounded-2xl p-6 space-y-4">
+            <h2 class="font-display text-lg text-amber-200">Personal Details</h2>
+            <input type="text" id="prof-name" required class="fg-input text-sm" placeholder="Full Name" />
+            <input type="tel" id="prof-contact" required class="fg-input text-sm" placeholder="Contact Number" />
+            <textarea id="prof-address" rows="3" required class="fg-input text-sm" placeholder="Shipping Address"></textarea>
+            <button type="submit" class="btn-gold w-full py-2.5 rounded-full text-xs uppercase tracking-wider">Save Changes</button>
+          </form>
+
+          <div class="mystic-card rounded-2xl p-6 space-y-3 border border-purple-400/30">
+            <h3 class="font-display text-base text-amber-200">GDPR Data Rights</h3>
+            <p class="text-xs text-purple-200/75 leading-relaxed">Under GDPR Articles 15, 17, and 20, you may export a copy of your account data or permanently erase your personal profile at any time.</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" id="gdpr-export-btn" class="btn-ghost-gold px-4 py-2 rounded-full text-xs">Export My Data (JSON)</button>
+              <button type="button" id="gdpr-delete-btn" class="px-4 py-2 rounded-full text-xs border border-rose-500/40 text-rose-300 hover:bg-rose-500/15 transition">Delete Account</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Order History -->
+        <div class="lg:col-span-7 space-y-4">
+          <h2 class="font-display text-xl text-amber-200">Order History</h2>
+          <div id="orders-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    const tabLogin = document.getElementById('tab-login');
+    const tabReg = document.getElementById('tab-register');
+    const loginForm = document.getElementById('login-form');
+    const regForm = document.getElementById('register-form');
+
+    tabLogin.addEventListener('click', () => {
+      tabLogin.className = 'py-2 rounded-full text-xs font-semibold bg-amber-400 text-[#0b0616] transition';
+      tabReg.className = 'py-2 rounded-full text-xs font-semibold text-purple-200 transition';
+      loginForm.classList.remove('hidden');
+      regForm.classList.add('hidden');
+    });
+
+    tabReg.addEventListener('click', () => {
+      tabReg.className = 'py-2 rounded-full text-xs font-semibold bg-amber-400 text-[#0b0616] transition';
+      tabLogin.className = 'py-2 rounded-full text-xs font-semibold text-purple-200 transition';
+      regForm.classList.remove('hidden');
+      loginForm.classList.add('hidden');
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await FG.api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: document.getElementById('login-email').value.trim(),
+            password: document.getElementById('login-password').value,
+          }),
+        });
+        FG.setToken(res.token);
+        FG.user = res.user;
+        await FG.syncGuestCartOnLogin();
+        FG.updateHeaderAuth();
+        FG.toast(res.message, 'success');
+        if (res.user.role === 'admin') {
+          window.location.href = '/admin.html';
+        } else {
+          renderAccount();
+        }
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+
+    regForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await FG.api('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('reg-name').value.trim(),
+            email: document.getElementById('reg-email').value.trim(),
+            contact: document.getElementById('reg-contact').value.trim(),
+            address: document.getElementById('reg-address').value.trim(),
+            password: document.getElementById('reg-password').value,
+          }),
+        });
+        FG.setToken(res.token);
+        FG.user = res.user;
+        await FG.syncGuestCartOnLogin();
+        FG.updateHeaderAuth();
+        FG.toast(res.message, 'success');
+        renderAccount();
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('profile-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await FG.api('/api/auth/me', {
+          method: 'PUT',
+          body: JSON.stringify({
+            name: document.getElementById('prof-name').value.trim(),
+            contact: document.getElementById('prof-contact').value.trim(),
+            address: document.getElementById('prof-address').value.trim(),
+          }),
+        });
+        FG.user = res.user;
+        FG.updateHeaderAuth();
+        FG.toast('Profile saved!', 'success');
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('gdpr-export-btn').addEventListener('click', async () => {
+      try {
+        const data = await FG.api('/api/user/export');
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `fortune-gems-my-data.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        FG.toast('Your GDPR data export has downloaded.', 'success');
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+
+    document.getElementById('gdpr-delete-btn').addEventListener('click', async () => {
+      if (!confirm('Permanently delete your account and anonymize all personal data? This cannot be undone.')) return;
+      try {
+        await FG.api('/api/user/delete', { method: 'DELETE' });
+        FG.setToken('');
+        FG.user = null;
+        FG.toast('Account erased per GDPR Article 17.', 'success');
+        setTimeout(() => location.reload(), 800);
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+
+    async function renderAccount() {
+      if (!FG.user) {
+        document.getElementById('auth-view').classList.remove('hidden');
+        document.getElementById('dashboard-view').classList.add('hidden');
+        return;
+      }
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('dashboard-view').classList.remove('hidden');
+      document.getElementById('dash-name').textContent = `Welcome, ${FG.user.name}`;
+      document.getElementById('dash-email').textContent = `${FG.user.email} · Role: ${FG.user.role.toUpperCase()}`;
+      document.getElementById('prof-name').value = FG.user.name || '';
+      document.getElementById('prof-contact').value = FG.user.contact || '';
+      document.getElementById('prof-address').value = FG.user.address || '';
+      document.getElementById('dash-admin-btn').classList.toggle('hidden', FG.user.role !== 'admin');
+
+      const oList = document.getElementById('orders-list');
+      try {
+        const res = await FG.api('/api/orders/my');
+        const orders = res.orders || [];
+        if (!orders.length) {
+          oList.innerHTML = `<div class="mystic-card rounded-2xl p-8 text-center text-sm text-purple-200/75">No orders yet. <a href="/shop.html" class="text-amber-300 underline">Explore our vault</a>.</div>`;
+          return;
+        }
+        oList.innerHTML = orders.map(o => `
+          <div class="mystic-card rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-400/15 pb-3">
+              <div>
+                <div class="font-display text-sm font-bold text-amber-200">${FG.escapeHtml(o.order_number)}</div>
+                <div class="text-[11px] text-purple-200/65">${FG.escapeHtml((o.created_at || '').slice(0, 10))}</div>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-purple-900/80 border border-amber-400/40 text-amber-200">${FG.escapeHtml(o.status)}</span>
+                <span class="font-display text-base font-bold text-amber-300">${FG.formatMoney(o.total)}</span>
+              </div>
+            </div>
+            <div class="space-y-2">
+              ${(o.items || []).map(it => `
+                <div class="flex items-center justify-between text-xs text-purple-100/85">
+                  <span>${it.quantity}× ${FG.escapeHtml(it.product_name)} <span class="text-purple-300/60">(${FG.escapeHtml(it.variant)})</span></span>
+                  <span>${FG.formatMoney(it.line_total)}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+      } catch (err) {
+        oList.innerHTML = `<div class="text-rose-300 text-sm">${FG.escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    window.addEventListener('fg:ready', renderAccount);
+  </script>
+</body>
+</html>

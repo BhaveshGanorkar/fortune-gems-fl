@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Sovereign Console | Fortune Gems (FL)</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <!-- Admin Login Gate -->
+    <section id="admin-gate" class="hidden max-w-md mx-auto mystic-card rounded-3xl p-8 border border-amber-400/40 my-10">
+      <div class="text-center mb-6">
+        <img src="/images/logo.svg" alt="FL Admin" class="w-12 h-12 mx-auto mb-2" />
+        <h1 class="font-display text-2xl font-bold gold-text">Admin Sovereign Gate</h1>
+        <p class="text-xs text-purple-200/75 mt-1">Default: admin@gmail.com / admin123</p>
+      </div>
+      <form id="admin-login-form" class="space-y-4">
+        <input type="email" id="adm-email" value="admin@gmail.com" required class="fg-input text-sm" placeholder="Admin Email" />
+        <input type="password" id="adm-pass" required class="fg-input text-sm" placeholder="Password" />
+        <button type="submit" class="btn-gold w-full py-3 rounded-full text-xs uppercase tracking-widest">Unlock Console</button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-app" class="hidden space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-amber-300">Fortune Gems (FL) Command Center</span>
+          <h1 class="font-display text-3xl font-bold gold-text mt-0.5">Royal Admin Dashboard</h1>
+        </div>
+        <div class="flex flex-wrap gap-2" id="admin-tabs">
+          <button type="button" data-t="overview" class="a-tab px-4 py-2 rounded-full text-xs font-semibold bg-amber-400 text-[#0b0616]">Overview</button>
+          <button type="button" data-t="orders" class="a-tab px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100">Orders</button>
+          <button type="button" data-t="products" class="a-tab px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100">Products</button>
+          <button type="button" data-t="blogs" class="a-tab px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100">Blogs</button>
+          <button type="button" data-t="users" class="a-tab px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100">Users</button>
+          <button type="button" data-t="inbox" class="a-tab px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100">Inbox &amp; Reviews</button>
+        </div>
+      </div>
+
+      <!-- Overview Panel -->
+      <div id="panel-overview" class="a-panel space-y-6">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-4" id="kpi-grid"></div>
+        <div class="grid lg:grid-cols-2 gap-6">
+          <div class="mystic-card rounded-2xl p-6">
+            <h2 class="font-display text-lg text-amber-200 mb-4">Recent Orders</h2>
+            <div id="ov-recent-orders" class="space-y-3 text-xs"></div>
+          </div>
+          <div class="mystic-card rounded-2xl p-6">
+            <h2 class="font-display text-lg text-amber-200 mb-4">Low Stock Watchlist</h2>
+            <div id="ov-low-stock" class="space-y-3 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Orders Panel -->
+      <div id="panel-orders" class="a-panel hidden mystic-card rounded-2xl p-6 overflow-x-auto">
+        <h2 class="font-display text-xl text-amber-200 mb-4">Customer Orders</h2>
+        <table class="w-full text-left text-xs min-w-[780px]">
+          <thead class="text-amber-300 border-b border-amber-400/20">
+            <tr><th class="py-3">Order #</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Update</th></tr>
+          </thead>
+          <tbody id="orders-tbody" class="divide-y divide-amber-400/10"></tbody>
+        </table>
+      </div>
+
+      <!-- Products Panel -->
+      <div id="panel-products" class="a-panel hidden space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-xl text-amber-200">Lockets &amp; Rings Catalog</h2>
+          <button type="button" id="open-prod-modal" class="btn-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">+ Add Treasure</button>
+        </div>
+        <div class="mystic-card rounded-2xl p-5 overflow-x-auto">
+          <table class="w-full text-left text-xs min-w-[760px]">
+            <thead class="text-amber-300 border-b border-amber-400/20">
+              <tr><th class="py-3">Treasure</th><th>Category</th><th>Gem</th><th>Price</th><th>Stock</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="products-tbody" class="divide-y divide-amber-400/10"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Blogs Panel -->
+      <div id="panel-blogs" class="a-panel hidden space-y-5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-display text-xl text-amber-200">SEO Journal Articles</h2>
+          <button type="button" id="open-blog-modal" class="btn-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">+ Publish Blog</button>
+        </div>
+        <div class="mystic-card rounded-2xl p-5 space-y-3" id="blogs-admin-list"></div>
+      </div>
+
+      <!-- Users Panel -->
+      <div id="panel-users" class="a-panel hidden mystic-card rounded-2xl p-6 overflow-x-auto">
+        <h2 class="font-display text-xl text-amber-200 mb-4">Registered Users &amp; Admins</h2>
+        <table class="w-full text-left text-xs min-w-[720px]">
+          <thead class="text-amber-300 border-b border-amber-400/20">
+            <tr><th class="py-3">Name</th><th>Email</th><th>Contact</th><th>Address</th><th>Role</th><th>Joined</th></tr>
+          </thead>
+          <tbody id="users-tbody" class="divide-y divide-amber-400/10"></tbody>
+        </table>
+      </div>
+
+      <!-- Inbox & Reviews Panel -->
+      <div id="panel-inbox" class="a-panel hidden grid lg:grid-cols-2 gap-6">
+        <div class="mystic-card rounded-2xl p-6 space-y-3">
+          <h2 class="font-display text-lg text-amber-200">Concierge Messages</h2>
+          <div id="messages-list" class="space-y-3 text-xs"></div>
+          <h3 class="font-display text-base text-amber-200 pt-4 border-t border-amber-400/15">Newsletter Inner Circle</h3>
+          <div id="newsletter-list" class="flex flex-wrap gap-2 text-xs"></div>
+        </div>
+        <div class="mystic-card rounded-2xl p-6 space-y-3">
+          <h2 class="font-display text-lg text-amber-200">Reviews Moderation</h2>
+          <div id="admin-reviews-list" class="space-y-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add/Edit Product Modal -->
+  <div id="prod-modal" class="hidden fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="prod-form" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto mystic-card rounded-3xl p-6 sm:p-8 border border-amber-400/45 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="prod-modal-title" class="font-display text-xl gold-text">Add New Treasure</h3>
+        <button type="button" onclick="document.getElementById('prod-modal').classList.add('hidden')" class="text-amber-200 text-lg">✕</button>
+      </div>
+      <input type="hidden" id="pf-id" />
+      <div class="grid sm:grid-cols-2 gap-3 text-xs">
+        <input type="text" id="pf-name" required placeholder="Product Name" class="fg-input" />
+        <select id="pf-category" class="fg-input"><option value="lockets">Lockets</option><option value="rings">Rings</option></select>
+        <input type="text" id="pf-collection" placeholder="Collection (e.g. Prosperity Stones)" class="fg-input" />
+        <input type="text" id="pf-gem" required placeholder="Gem / Pearl Type" class="fg-input" />
+        <input type="number" step="0.01" id="pf-price" required placeholder="Price ($)" class="fg-input" />
+        <input type="number" step="0.01" id="pf-compare" placeholder="Compare Price ($)" class="fg-input" />
+        <input type="number" id="pf-stock" required placeholder="Stock Qty" value="10" class="fg-input" />
+        <input type="text" id="pf-image" placeholder="Image Path (e.g. /images/pearl-locket.jpg)" value="/images/pearl-locket.jpg" class="fg-input" />
+        <input type="text" id="pf-zodiac" placeholder="Zodiac Signs (e.g. Leo, Aries)" class="fg-input" />
+        <input type="text" id="pf-badge" placeholder="Badge (e.g. Rare Treasure)" class="fg-input" />
+      </div>
+      <input type="text" id="pf-origin" placeholder="Origin (e.g. Ratnapura, Sri Lanka)" class="fg-input text-xs" />
+      <textarea id="pf-short" rows="2" required placeholder="Short Mystical Description" class="fg-input text-xs"></textarea>
+      <textarea id="pf-sig" rows="2" placeholder="Traditional Significance" class="fg-input text-xs"></textarea>
+      <textarea id="pf-benefits" rows="2" placeholder="Benefits (one per line)" class="fg-input text-xs"></textarea>
+      <textarea id="pf-usage" rows="2" placeholder="Recommended Usage & Care" class="fg-input text-xs"></textarea>
+      <label class="flex items-center gap-2 text-xs text-amber-200"><input type="checkbox" id="pf-featured" class="accent-amber-400" /> Feature on Homepage</label>
+      <button type="submit" class="btn-gold w-full py-3 rounded-full text-xs uppercase tracking-widest">Save Treasure</button>
+    </form>
+  </div>
+
+  <!-- Add Blog Modal -->
+  <div id="blog-modal" class="hidden fixed inset-0 z-[90] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="blog-form" class="w-full max-w-2xl max-h-[90vh] overflow-y-auto mystic-card rounded-3xl p-6 sm:p-8 border border-amber-400/45 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display text-xl gold-text">Publish SEO Blog Article</h3>
+        <button type="button" onclick="document.getElementById('blog-modal').classList.add('hidden')" class="text-amber-200 text-lg">✕</button>
+      </div>
+      <input type="text" id="bf-title" required placeholder="SEO Title" class="fg-input text-xs" />
+      <div class="grid sm:grid-cols-2 gap-3 text-xs">
+        <input type="text" id="bf-category" value="Gemstone Wisdom" placeholder="Category" class="fg-input" />
+        <input type="text" id="bf-cover" value="/images/hero-banner.jpg" placeholder="Cover Image URL" class="fg-input" />
+      </div>
+      <textarea id="bf-excerpt" rows="2" required placeholder="Excerpt / Meta Description" class="fg-input text-xs"></textarea>
+      <input type="text" id="bf-keywords" placeholder="Meta Keywords (comma separated)" class="fg-input text-xs" />
+      <textarea id="bf-content" rows="6" required placeholder="Article HTML Content (<p>...</p><h2>...</h2>)" class="fg-input text-xs font-mono"></textarea>
+      <button type="submit" class="btn-gold w-full py-3 rounded-full text-xs uppercase tracking-widest">Publish Article</button>
+    </form>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    let adminProducts = [];
+
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        const res = await FG.api('/api/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({
+            email: document.getElementById('adm-email').value.trim(),
+            password: document.getElementById('adm-pass').value,
+          }),
+        });
+        if (res.user.role !== 'admin') throw new Error('Administrator account required.');
+        FG.setToken(res.token);
+        FG.user = res.user;
+        FG.updateHeaderAuth();
+        initAdmin();
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+
+    document.querySelectorAll('.a-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.a-tab').forEach(t => {
+          t.className = 'a-tab px-4 py-2 rounded-full text-xs font-semibold border border-amber-400/30 text-amber-100';
+        });
+        tab.className = 'a-tab px-4 py-2 rounded-full text-xs font-semibold bg-amber-400 text-[#0b0616]';
+        document.querySelectorAll('.a-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`panel-${tab.dataset.t}`).classList.remove('hidden');
+      });
+    });
+
+    async function loadAllAdminData() {
+      const [stats, ordersRes, prodsRes, blogsRes, usersRes, msgRes, revRes, newsRes] = await Promise.all([
+        FG.api('/api/admin/stats'),
+        FG.api('/api/admin/orders'),
+        FG.api('/api/admin/products'),
+        FG.api('/api/admin/blogs'),
+        FG.api('/api/admin/users'),
+        FG.api('/api/admin/messages'),
+        FG.api('/api/admin/reviews'),
+        FG.api('/api/admin/newsletter'),
+      ]);
+
+      // KPIs
+      document.getElementById('kpi-grid').innerHTML = [
+        ['Total Revenue', FG.formatMoney(stats.revenue), 'text-amber-300'],
+        ['Orders', stats.orders, 'text-purple-100'],
+        ['Treasures', stats.products, 'text-purple-100'],
+        ['Customers', stats.customers, 'text-purple-100'],
+        ['SEO Blogs', stats.blogs, 'text-emerald-300'],
+      ].map(([lbl, val, cls]) => `
+        <div class="mystic-card rounded-2xl p-5">
+          <div class="text-[11px] uppercase tracking-wider text-purple-200/70">${lbl}</div>
+          <div class="font-display text-2xl font-bold mt-1 ${cls}">${val}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('ov-recent-orders').innerHTML = (stats.recentOrders || []).map(o => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-purple-950/50 border border-amber-400/15">
+          <div><div class="font-semibold text-amber-100">${FG.escapeHtml(o.order_number)}</div><div class="text-purple-200/65">${FG.escapeHtml(o.customer_name)}</div></div>
+          <div class="text-right"><div class="text-amber-300 font-bold">${FG.formatMoney(o.total)}</div><div class="text-[11px] text-purple-200/70">${FG.escapeHtml(o.status)}</div></div>
+        </div>
+      `).join('') || '<p class="text-purple-200/60">No orders yet.</p>';
+
+      document.getElementById('ov-low-stock').innerHTML = (stats.lowStock || []).map(p => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-purple-950/50 border border-amber-400/15">
+          <div><div class="font-semibold text-amber-100">${FG.escapeHtml(p.name)}</div><div class="text-purple-200/65">${FG.escapeHtml(p.sku)}</div></div>
+          <span class="px-2.5 py-1 rounded-full ${p.stock <= 5 ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-400/20 text-amber-200'} font-semibold">${p.stock} left</span>
+        </div>
+      `).join('') || '<p class="text-emerald-300">All treasures well stocked!</p>';
+
+      // Orders Table
+      const statuses = ['Pending', 'Confirmed', 'Blessed & Packed', 'Shipped', 'Delivered', 'Cancelled'];
+      document.getElementById('orders-tbody').innerHTML = (ordersRes.orders || []).map(o => `
+        <tr>
+          <td class="py-3 font-semibold text-amber-200">${FG.escapeHtml(o.order_number)}</td>
+          <td><div>${FG.escapeHtml(o.customer_name)}</div><div class="text-purple-300/65">${FG.escapeHtml(o.customer_email)}</div></td>
+          <td>${(o.items || []).map(i => `${i.quantity}× ${FG.escapeHtml(i.product_name)}`).join('<br>')}</td>
+          <td class="font-bold text-amber-300">${FG.formatMoney(o.total)}</td>
+          <td>${FG.escapeHtml(o.status)}</td>
+          <td>
+            <select onchange="updateOrderStatus(${o.id}, this.value)" class="fg-input !py-1 !text-[11px] !w-auto">
+              ${statuses.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+        </tr>
+      `).join('');
+
+      // Products Table
+      adminProducts = prodsRes.products || [];
+      document.getElementById('products-tbody').innerHTML = adminProducts.map(p => `
+        <tr>
+          <td class="py-3 flex items-center gap-2.5">
+            <img src="${FG.escapeHtml(p.image)}" onerror="FG.imgFallback(this)" class="w-10 h-10 rounded-lg object-cover border border-amber-400/25" />
+            <div><div class="font-semibold text-amber-100">${FG.escapeHtml(p.name)}</div><div class="text-purple-300/60">${FG.escapeHtml(p.sku)}</div></div>
+          </td>
+          <td class="capitalize">${FG.escapeHtml(p.category)}</td>
+          <td>${FG.escapeHtml(p.gem_type)}</td>
+          <td class="text-amber-300 font-semibold">${FG.formatMoney(p.price)}</td>
+          <td>${p.stock}</td>
+          <td class="space-x-2">
+            <button type="button" onclick="editProduct(${p.id})" class="text-amber-300 hover:underline">Edit</button>
+            <button type="button" onclick="deleteProduct(${p.id})" class="text-rose-300 hover:underline">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+
+      // Blogs
+      document.getElementById('blogs-admin-list').innerHTML = (blogsRes.blogs || []).map(b => `
+        <div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-purple-950/50 border border-amber-400/15 text-xs">
+          <div>
+            <a href="/blog.html?slug=${encodeURIComponent(b.slug)}" target="_blank" class="font-display text-sm text-amber-200 hover:underline font-semibold">${FG.escapeHtml(b.title)}</a>
+            <div class="text-purple-200/65 mt-0.5">${FG.escapeHtml(b.category)} · ${FG.escapeHtml(b.published_at)}</div>
+          </div>
+          <button type="button" onclick="deleteBlog(${b.id})" class="text-rose-300 hover:underline">Delete</button>
+        </div>
+      `).join('');
+
+      // Users
+      document.getElementById('users-tbody').innerHTML = (usersRes.users || []).map(u => `
+        <tr>
+          <td class="py-3 font-semibold text-amber-100">${FG.escapeHtml(u.name)}</td>
+          <td>${FG.escapeHtml(u.email)}</td>
+          <td>${FG.escapeHtml(u.contact)}</td>
+          <td class="max-w-[200px] truncate">${FG.escapeHtml(u.address)}</td>
+          <td><span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${u.role === 'admin' ? 'bg-amber-400 text-[#0b0616]' : 'bg-purple-900 text-purple-100'}">${u.role}</span></td>
+          <td>${FG.escapeHtml((u.created_at || '').slice(0, 10))}</td>
+        </tr>
+      `).join('');
+
+      // Messages, Newsletter & Reviews
+      document.getElementById('messages-list').innerHTML = (msgRes.messages || []).map(m => `
+        <div class="p-3 rounded-xl bg-purple-950/50 border border-amber-400/15">
+          <div class="font-semibold text-amber-200">${FG.escapeHtml(m.subject)} — ${FG.escapeHtml(m.name)}</div>
+          <div class="text-purple-300/70">${FG.escapeHtml(m.email)}</div>
+          <p class="mt-1 text-purple-100/85">${FG.escapeHtml(m.message)}</p>
+        </div>
+      `).join('') || '<p class="text-purple-200/60">No messages yet.</p>';
+
+      document.getElementById('newsletter-list').innerHTML = (newsRes.subscribers || []).map(s => `
+        <span class="px-2.5 py-1 rounded-full bg-purple-900/70 border border-amber-400/25 text-amber-100">${FG.escapeHtml(s.email)}</span>
+      `).join('') || '<p class="text-purple-200/60">No subscribers yet.</p>';
+
+      document.getElementById('admin-reviews-list').innerHTML = (revRes.reviews || []).map(r => `
+        <div class="p-3 rounded-xl bg-purple-950/50 border border-amber-400/15 flex items-start justify-between gap-2">
+          <div>
+            <div class="text-amber-300">${'★'.repeat(r.rating)} <span class="text-amber-100 font-semibold">${FG.escapeHtml(r.product_name)}</span></div>
+            <p class="text-purple-100/85 mt-0.5">${FG.escapeHtml(r.comment)}</p>
+            <div class="text-purple-300/60 mt-1">— ${FG.escapeHtml(r.author_name)}</div>
+          </div>
+          <button type="button" onclick="deleteReview(${r.id})" class="text-rose-300 hover:underline shrink-0">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    async function updateOrderStatus(id, status) {
+      await FG.api(`/api/admin/orders/${id}/status`, { method: 'PUT', body: JSON.stringify({ status }) });
+      FG.toast(`Order updated to ${status}`, 'success');
+      loadAllAdminData();
+    }
+
+    document.getElementById('open-prod-modal').addEventListener('click', () => {
+      document.getElementById('prod-form').reset();
+      document.getElementById('pf-id').value = '';
+      document.getElementById('prod-modal-title').textContent = 'Add New Treasure';
+      document.getElementById('prod-modal').classList.remove('hidden');
+    });
+
+    function editProduct(id) {
+      const p = adminProducts.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('pf-id').value = p.id;
+      document.getElementById('pf-name').value = p.name;
+      document.getElementById('pf-category').value = p.category;
+      document.getElementById('pf-collection').value = p.collection;
+      document.getElementById('pf-gem').value = p.gem_type;
+      document.getElementById('pf-price').value = p.price;
+      document.getElementById('pf-compare').value = p.compare_price || '';
+      document.getElementById('pf-stock').value = p.stock;
+      document.getElementById('pf-image').value = p.image;
+      document.getElementById('pf-zodiac').value = p.zodiac_signs;
+      document.getElementById('pf-badge').value = p.badge || '';
+      document.getElementById('pf-origin').value = p.origin;
+      document.getElementById('pf-short').value = p.short_desc;
+      document.getElementById('pf-sig').value = p.traditional_significance;
+      document.getElementById('pf-benefits').value = (p.benefits || []).join('\n');
+      document.getElementById('pf-usage').value = p.recommended_usage;
+      document.getElementById('pf-featured').checked = Boolean(p.featured);
+      document.getElementById('prod-modal-title').textContent = 'Edit Treasure';
+      document.getElementById('prod-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('prod-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('pf-id').value;
+      const body = {
+        name: document.getElementById('pf-name').value,
+        category: document.getElementById('pf-category').value,
+        collection: document.getElementById('pf-collection').value,
+        gem_type: document.getElementById('pf-gem').value,
+        price: Number(document.getElementById('pf-price').value),
+        compare_price: document.getElementById('pf-compare').value,
+        stock: Number(document.getElementById('pf-stock').value),
+        image: document.getElementById('pf-image').value,
+        zodiac_signs: document.getElementById('pf-zodiac').value,
+        badge: document.getElementById('pf-badge').value,
+        origin: document.getElementById('pf-origin').value,
+        short_desc: document.getElementById('pf-short').value,
+        traditional_significance: document.getElementById('pf-sig').value,
+        benefits: document.getElementById('pf-benefits').value,
+        recommended_usage: document.getElementById('pf-usage').value,
+        featured: document.getElementById('pf-featured').checked,
+      };
+      try {
+        if (id) {
+          await FG.api(`/api/admin/products/${id}`, { method: 'PUT', body: JSON.stringify(body) });
+          FG.toast('Treasure updated!', 'success');
+        } else {
+          await FG.api('/api/admin/products', { method: 'POST', body: JSON.stringify(body) });
+          FG.toast('Treasure added!', 'success');
+        }
+        document.getElementById('prod-modal').classList.add('hidden');
+        loadAllAdminData();
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+
+    async function deleteProduct(id) {
+      if (!confirm('Delete this treasure from the catalog?')) return;
+      await FG.api(`/api/admin/products/${id}`, { method: 'DELETE' });
+      FG.toast('Product removed.', 'success');
+      loadAllAdminData();
+    }
+
+    document.getElementById('open-blog-modal').addEventListener('click', () => {
+      document.getElementById('blog-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('blog-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      try {
+        await FG.api('/api/admin/blogs', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: document.getElementById('bf-title').value,
+            category: document.getElementById('bf-category').value,
+            cover_image: document.getElementById('bf-cover').value,
+            excerpt: document.getElementById('bf-excerpt').value,
+            meta_keywords: document.getElementById('bf-keywords').value,
+            content_html: document.getElementById('bf-content').value,
+          }),
+        });
+        document.getElementById('blog-modal').classList.add('hidden');
+        FG.toast('SEO Blog published & added to Sitemap!', 'success');
+        loadAllAdminData();
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+
+    async function deleteBlog(id) {
+      if (!confirm('Delete this article?')) return;
+      await FG.api(`/api/admin/blogs/${id}`, { method: 'DELETE' });
+      FG.toast('Article deleted.', 'success');
+      loadAllAdminData();
+    }
+
+    async function deleteReview(id) {
+      await FG.api(`/api/admin/reviews/${id}`, { method: 'DELETE' });
+      FG.toast('Review removed.', 'success');
+      loadAllAdminData();
+    }
+
+    function initAdmin() {
+      if (!FG.user || FG.user.role !== 'admin') {
+        document.getElementById('admin-gate').classList.remove('hidden');
+        document.getElementById('admin-app').classList.add('hidden');
+        return;
+      }
+      document.getElementById('admin-gate').classList.add('hidden');
+      document.getElementById('admin-app').classList.remove('hidden');
+      loadAllAdminData();
+    }
+
+    window.addEventListener('fg:ready', initAdmin);
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- SEO_INJECT -->
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div id="reading-progress"></div>
+  <header id="site-header"></header>
+
+  <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <nav class="text-xs text-purple-200/70 mb-8 flex items-center gap-2">
+      <a href="/index.html" class="hover:text-amber-300">Home</a> <span>/</span>
+      <a href="/blogs.html" class="hover:text-amber-300">Journal</a> <span>/</span>
+      <span id="bc-blog" class="text-amber-200 truncate max-w-xs">Article</span>
+    </nav>
+
+    <article id="blog-article" class="text-center py-16 text-purple-200/70">Loading sacred scroll…</article>
+
+    <section id="related-blogs-sec" class="mt-20 hidden">
+      <h2 class="font-display text-2xl font-bold gold-text mb-6">Continue Reading</h2>
+      <div id="related-blogs-grid" class="grid sm:grid-cols-3 gap-5"></div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+      const bar = document.getElementById('reading-progress');
+      if (bar) bar.style.width = `${pct}%`;
+    }, { passive: true });
+
+    async function loadArticle() {
+      const slug = new URLSearchParams(window.location.search).get('slug') || 'guide-to-fortune-gemstones-wealth-prosperity';
+      const wrap = document.getElementById('blog-article');
+      try {
+        const res = await FG.api(`/api/blogs/${encodeURIComponent(slug)}`);
+        const b = res.blog;
+        const related = res.related || [];
+        document.getElementById('bc-blog').textContent = b.title;
+        if (!document.title) document.title = b.meta_title;
+
+        wrap.className = 'text-left';
+        wrap.innerHTML = `
+          <div class="mb-8">
+            <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.2em] text-amber-300 mb-3">
+              <span class="px-3 py-1 rounded-full bg-purple-950 border border-amber-400/35">${FG.escapeHtml(b.category)}</span>
+              <span class="text-purple-200/70">${FG.escapeHtml(b.read_time)}</span>
+              <span class="text-purple-200/70">· ${FG.escapeHtml(b.published_at)}</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold gold-text leading-tight">${FG.escapeHtml(b.title)}</h1>
+            <p class="font-editorial text-xl text-purple-100/85 italic mt-4 leading-relaxed">${FG.escapeHtml(b.excerpt)}</p>
+            <div class="mt-5 flex flex-wrap items-center justify-between gap-4 text-xs text-purple-200/75 pb-6 border-b border-amber-400/20">
+              <span>Written by <strong class="text-amber-200">${FG.escapeHtml(b.author)}</strong></span>
+              <button type="button" onclick="navigator.clipboard?.writeText(location.href); FG.toast('Article link copied!')" class="px-3 py-1.5 rounded-full border border-amber-400/35 text-amber-200 hover:bg-amber-400/10">Share Link ↗</button>
+            </div>
+          </div>
+
+          <div class="rounded-3xl overflow-hidden border border-amber-400/35 mb-10 max-h-[460px]">
+            <img src="${FG.escapeHtml(b.cover_image)}" alt="${FG.escapeHtml(b.title)}" onerror="FG.imgFallback(this)" class="w-full h-full object-cover max-h-[460px]" />
+          </div>
+
+          <div class="mystic-card rounded-3xl p-6 sm:p-10 blog-prose">
+            ${b.content_html}
+          </div>
+
+          ${(b.faq && b.faq.length) ? `
+            <div class="mt-12 mystic-card rounded-3xl p-6 sm:p-8 border border-amber-400/30">
+              <h2 class="font-display text-2xl gold-text mb-5">Frequently Asked Questions</h2>
+              <div class="space-y-4">
+                ${b.faq.map(item => `
+                  <div class="p-4 rounded-xl bg-purple-950/50 border border-amber-400/20">
+                    <h3 class="font-display text-sm sm:text-base text-amber-200 font-semibold">${FG.escapeHtml(item.q)}</h3>
+                    <p class="text-sm text-purple-200/85 mt-2 leading-relaxed">${FG.escapeHtml(item.a)}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="mt-10 flex flex-wrap gap-2">
+            ${(b.tags || []).map(t => `<span class="px-3 py-1 rounded-full text-xs bg-purple-950/60 border border-amber-400/25 text-purple-200">#${FG.escapeHtml(t)}</span>`).join('')}
+          </div>
+
+          <div class="mt-12 mystic-card rounded-2xl p-6 sm:p-8 border border-amber-400/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="font-display text-xl text-amber-200">Awaken Your Personal Talisman</h3>
+              <p class="text-sm text-purple-200/80 mt-1">Explore the certified lockets and rings featured in this guide.</p>
+            </div>
+            <a href="/shop.html" class="btn-gold px-6 py-3 rounded-full text-xs uppercase tracking-wider shrink-0">Shop The Vault →</a>
+          </div>
+        `;
+
+        if (related.length) {
+          document.getElementById('related-blogs-sec').classList.remove('hidden');
+          document.getElementById('related-blogs-grid').innerHTML = related.map(r => `
+            <a href="/blog.html?slug=${encodeURIComponent(r.slug)}" class="mystic-card rounded-2xl overflow-hidden group flex flex-col">
+              <img src="${FG.escapeHtml(r.cover_image)}" alt="${FG.escapeHtml(r.title)}" onerror="FG.imgFallback(this)" class="h-36 w-full object-cover group-hover:scale-105 transition duration-500" />
+              <div class="p-4 flex-1">
+                <div class="text-[10px] uppercase tracking-wider text-amber-300 mb-1">${FG.escapeHtml(r.category)}</div>
+                <h3 class="font-display text-sm text-amber-50 group-hover:text-amber-300 leading-snug line-clamp-2">${FG.escapeHtml(r.title)}</h3>
+              </div>
+            </a>
+          `).join('');
+        }
+      } catch (err) {
+        wrap.innerHTML = `<div class="mystic-card rounded-2xl p-10 text-center">Article not found. <a href="/blogs.html" class="text-amber-300 underline">Back to Journal</a></div>`;
+      }
+    }
+
+    window.addEventListener('fg:ready', loadArticle);
+  </script>
+</body>
+</html>

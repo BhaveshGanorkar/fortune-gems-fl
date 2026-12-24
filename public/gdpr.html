@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GDPR Compliance & Data Rights Center | Fortune Gems (FL)</title>
+  <meta name="description" content="Exercise your EU/UK GDPR rights at Fortune Gems (FL): data access, JSON data portability export, consent management, and permanent account erasure." />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-10">
+    <div class="text-center max-w-3xl mx-auto">
+      <div class="gold-divider text-amber-300 text-xs uppercase tracking-[0.26em] mb-3">EU &amp; UK GDPR</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold gold-text">GDPR Compliance &amp; Data Rights</h1>
+      <p class="text-sm sm:text-base text-purple-200/80 mt-3">Fortune Gems (FL) empowers every visitor and collector with transparent, self-service control over personal data under Articles 6, 7, 13, 15, 17, and 20.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-6">
+      <div class="mystic-card rounded-2xl p-6 space-y-3">
+        <h2 class="font-display text-lg text-amber-200">Right to Withdraw Consent (Art. 7)</h2>
+        <p class="text-sm text-purple-200/80 leading-relaxed">Update or revoke your optional Preferences, Analytics, and Marketing cookie consent instantly. All consent actions are securely timestamped.</p>
+        <button type="button" onclick="FG.openCookieModal()" class="btn-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">Open Cookie Center</button>
+      </div>
+
+      <div class="mystic-card rounded-2xl p-6 space-y-3">
+        <h2 class="font-display text-lg text-amber-200">Right of Access &amp; Portability (Art. 15 &amp; 20)</h2>
+        <p class="text-sm text-purple-200/80 leading-relaxed">Signed-in users can download a complete machine-readable JSON copy of their profile, order history, and reviews with one click.</p>
+        <button type="button" id="gdpr-dl" class="btn-ghost-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">Download My Data (JSON)</button>
+      </div>
+
+      <div class="mystic-card rounded-2xl p-6 space-y-3">
+        <h2 class="font-display text-lg text-amber-200">Right to Erasure (Art. 17)</h2>
+        <p class="text-sm text-purple-200/80 leading-relaxed">Request permanent deletion of your user profile and anonymization of personal order details from our active database.</p>
+        <a href="/account.html" class="btn-ghost-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">Manage in Account</a>
+      </div>
+
+      <div class="mystic-card rounded-2xl p-6 space-y-3">
+        <h2 class="font-display text-lg text-amber-200">Right to Rectification &amp; Contact (Art. 16)</h2>
+        <p class="text-sm text-purple-200/80 leading-relaxed">Update your name, contact phone, or shipping address anytime inside your collector account, or email our Data Protection Officer at <strong>privacy@fortunegems-fl.example</strong>.</p>
+        <a href="/privacy.html" class="btn-ghost-gold px-5 py-2.5 rounded-full text-xs uppercase tracking-wider">Read Privacy Policy</a>
+      </div>
+    </div>
+
+    <div class="mystic-card rounded-2xl p-6 text-xs text-purple-200/80 space-y-2 border border-amber-400/25">
+      <div class="font-display text-sm text-amber-300">Current Consent Status on This Device</div>
+      <div id="consent-status-box">Checking local consent record…</div>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <script src="/js/common.js"></script>
+  <script>
+    window.addEventListener('fg:ready', () => {
+      const c = FG.getConsent();
+      const box = document.getElementById('consent-status-box');
+      if (c) {
+        box.innerHTML = `Consent ID: <span class="font-mono text-amber-200">${FG.escapeHtml(c.consent_id)}</span> · Necessary: <strong class="text-emerald-300">Active</strong> · Preferences: <strong>${c.preferences ? 'Allowed' : 'Declined'}</strong> · Analytics: <strong>${c.analytics ? 'Allowed' : 'Declined'}</strong> · Marketing: <strong>${c.marketing ? 'Allowed' : 'Declined'}</strong>`;
+      } else {
+        box.textContent = 'No optional consent choice recorded yet. Use the Cookie Center above to configure your preferences.';
+      }
+    });
+
+    document.getElementById('gdpr-dl').addEventListener('click', async () => {
+      if (!FG.user) {
+        FG.toast('Please sign in first to export your personal data.', 'error');
+        setTimeout(() => location.href = '/account.html', 900);
+        return;
+      }
+      try {
+        const data = await FG.api('/api/user/export');
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'fortune-gems-my-data.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        FG.toast('Data export downloaded!', 'success');
+      } catch (err) {
+        FG.toast(err.message, 'error');
+      }
+    });
+  </script>
+</body>
+</html>

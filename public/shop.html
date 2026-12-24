@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Fortune Gemstones, Natural Pearl Lockets & Zodiac Rings | Fortune Gems (FL)</title>
+  <meta name="description" content="Browse Fortune Gems (FL)'s full collection of natural Akoya, South Sea & Tahitian pearl lockets, emerald, sapphire, citrine, ruby, amethyst & moonstone fortune rings." />
+  <meta name="keywords" content="buy fortune gemstones, natural pearl locket shop, astrology ring store, prosperity stones, zodiac birthstone jewelry, healing crystal rings" />
+  <meta name="robots" content="index, follow" />
+  <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center max-w-3xl mx-auto mb-10">
+      <div class="gold-divider text-amber-300 text-xs uppercase tracking-[0.26em] mb-3">Celestial Catalog</div>
+      <h1 class="font-display text-3xl sm:text-5xl font-bold gold-text">The Vault of Lucky Treasures</h1>
+      <p class="text-sm sm:text-base text-purple-200/80 mt-3">Every gemstone and pearl is individually vetted for natural brilliance, ethical origin, and timeless symbolic resonance.</p>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="mystic-card rounded-2xl p-5 mb-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3.5 items-end">
+      <div class="lg:col-span-2">
+        <label class="block text-[11px] uppercase tracking-wider text-amber-200/85 mb-1.5">Search Gem, Pearl, or Sign</label>
+        <input type="text" id="filter-search" placeholder="e.g. Emerald, Pearl, Cancer, Wealth..." class="fg-input text-sm" />
+      </div>
+      <div>
+        <label class="block text-[11px] uppercase tracking-wider text-amber-200/85 mb-1.5">Category</label>
+        <select id="filter-category" class="fg-input text-sm">
+          <option value="">All Forms (Lockets & Rings)</option>
+          <option value="lockets">Sacred Lockets</option>
+          <option value="rings">Fortune Rings</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] uppercase tracking-wider text-amber-200/85 mb-1.5">Collection</label>
+        <select id="filter-collection" class="fg-input text-sm">
+          <option value="">All Collections</option>
+          <option value="Natural Pearls">Natural Pearls</option>
+          <option value="Prosperity Stones">Prosperity Stones</option>
+          <option value="Astrology Gems">Astrology Gems</option>
+          <option value="Healing Crystals">Healing Crystals</option>
+          <option value="Zodiac Gems">Zodiac Gems</option>
+          <option value="Rare Treasures">Rare Treasures</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] uppercase tracking-wider text-amber-200/85 mb-1.5">Sort By</label>
+        <select id="filter-sort" class="fg-input text-sm">
+          <option value="">Featured First</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+
+      <div class="md:col-span-2 lg:col-span-5 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-amber-400/15">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="text-purple-200/70">Zodiac:</span>
+          <select id="filter-zodiac" class="fg-input !w-auto !py-1.5 text-xs">
+            <option value="">All 12 Signs</option>
+            <option>Aries</option><option>Taurus</option><option>Gemini</option><option>Cancer</option>
+            <option>Leo</option><option>Virgo</option><option>Libra</option><option>Scorpio</option>
+            <option>Sagittarius</option><option>Capricorn</option><option>Aquarius</option><option>Pisces</option>
+          </select>
+          <button type="button" id="reset-filters" class="px-3 py-1.5 rounded-full border border-purple-400/30 text-purple-200 hover:text-amber-200 transition">Reset</button>
+        </div>
+        <div id="catalog-count" class="text-xs text-amber-200/90 font-medium">Loading treasures…</div>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/common.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    document.getElementById('filter-search').value = params.get('search') || '';
+    document.getElementById('filter-category').value = params.get('category') || '';
+    document.getElementById('filter-collection').value = params.get('collection') || '';
+    document.getElementById('filter-zodiac').value = params.get('zodiac') || '';
+
+    let timer = null;
+
+    async function loadProducts() {
+      const q = new URLSearchParams();
+      const s = document.getElementById('filter-search').value.trim();
+      const cat = document.getElementById('filter-category').value;
+      const col = document.getElementById('filter-collection').value;
+      const z = document.getElementById('filter-zodiac').value;
+      const sort = document.getElementById('filter-sort').value;
+      if (s) q.set('search', s);
+      if (cat) q.set('category', cat);
+      if (col) q.set('collection', col);
+      if (z) q.set('zodiac', z);
+      if (sort) q.set('sort', sort);
+
+      const grid = document.getElementById('shop-grid');
+      try {
+        const res = await FG.api(`/api/products?${q.toString()}`);
+        const products = res.products || [];
+        document.getElementById('catalog-count').textContent = `${products.length} treasure${products.length === 1 ? '' : 's'} unveiled`;
+        if (!products.length) {
+          grid.innerHTML = `<div class="col-span-full mystic-card rounded-2xl p-12 text-center">
+            <div class="text-4xl text-amber-300/60 mb-3">✧</div>
+            <p class="font-display text-xl text-amber-100">No gemstones matched your search</p>
+            <p class="text-sm text-purple-200/75 mt-2">Try clearing a filter or searching by zodiac sign.</p>
+          </div>`;
+          return;
+        }
+        grid.innerHTML = products.map(p => FG.productCardHtml(p)).join('');
+        FG.observeNewReveals();
+      } catch (err) {
+        grid.innerHTML = `<div class="col-span-full text-center text-rose-300 py-10">${FG.escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    ['filter-category', 'filter-collection', 'filter-zodiac', 'filter-sort'].forEach(id => {
+      document.getElementById(id).addEventListener('change', loadProducts);
+    });
+    document.getElementById('filter-search').addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = setTimeout(loadProducts, 260);
+    });
+    document.getElementById('reset-filters').addEventListener('click', () => {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-category').value = '';
+      document.getElementById('filter-collection').value = '';
+      document.getElementById('filter-zodiac').value = '';
+      document.getElementById('filter-sort').value = '';
+      loadProducts();
+    });
+
+    window.addEventListener('fg:ready', loadProducts);
+  </script>
+</body>
+</html>

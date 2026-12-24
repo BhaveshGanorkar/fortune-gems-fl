@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Fortune Gems FL Logo">
+  <defs>
+    <linearGradient id="fgGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE79C"/>
+      <stop offset="35%" stop-color="#D4AF37"/>
+      <stop offset="70%" stop-color="#B0841F"/>
+      <stop offset="100%" stop-color="#F6DC87"/>
+    </linearGradient>
+    <linearGradient id="fgPurple" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3B1A6B"/>
+      <stop offset="50%" stop-color="#190B2E"/>
+      <stop offset="100%" stop-color="#0A0514"/>
+    </linearGradient>
+    <radialGradient id="fgPearl" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#F6EEDB"/>
+      <stop offset="100%" stop-color="#C9B282"/>
+    </radialGradient>
+    <filter id="fgGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Outer Celestial Shield / Medallion -->
+  <circle cx="60" cy="60" r="56" fill="url(#fgPurple)" stroke="url(#fgGold)" stroke-width="2.2"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="url(#fgGold)" stroke-width="0.7" stroke-dasharray="3 3" opacity="0.7"/>
+
+  <!-- Diamond / Gem Octagon Frame -->
+  <polygon points="60,12 94,28 106,60 94,92 60,108 26,92 14,60 26,28" fill="none" stroke="url(#fgGold)" stroke-width="1.2" opacity="0.6"/>
+
+  <!-- Celestial Crescent Moon -->
+  <path d="M60 19 A36 36 0 1 0 92 74 A30 30 0 1 1 60 19 Z" fill="url(#fgGold)" opacity="0.28"/>
+
+  <!-- Top Radiant Star / Gem Spark -->
+  <g filter="url(#fgGlow)">
+    <path d="M60 13 L62.2 21 L70 23.2 L62.2 25.4 L60 33.4 L57.8 25.4 L50 23.2 L57.8 21 Z" fill="url(#fgGold)"/>
+  </g>
+
+  <!-- Luminous Pearl Accent -->
+  <circle cx="60" cy="95" r="5" fill="url(#fgPearl)" stroke="url(#fgGold)" stroke-width="1"/>
+
+  <!-- Intertwined FL Monogram -->
+  <g font-family="Cinzel, Georgia, 'Times New Roman', serif" font-weight="700" fill="url(#fgGold)" filter="url(#fgGlow)">
+    <text x="33" y="75" font-size="40" letter-spacing="-2">F</text>
+    <text x="58" y="80" font-size="40" letter-spacing="-2">L</text>
+  </g>
+
+  <!-- Side Starlight Sparks -->
+  <path d="M23 58 L24.2 61 L27 62.2 L24.2 63.4 L23 66.2 L21.8 63.4 L19 62.2 L21.8 61 Z" fill="#FCE79C" opacity="0.9"/>
+  <path d="M97 48 L98 50.5 L100.5 51.5 L98 52.5 L97 55 L96 52.5 L93.5 51.5 L96 50.5 Z" fill="#FCE79C" opacity="0.9"/>
+</svg>
