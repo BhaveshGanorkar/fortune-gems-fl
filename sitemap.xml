@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+       <loc>https://fortune-gems-fl.onrender.com/</loc>
+       <lastmod>2026-12-30T07:44:26+00:00</lastmod>
+       <priority>1.0000</priority>
+  </url>
+  <url>
+       <loc>https://fortune-gems-fl.onrender.com/shop.html</loc>
+       <lastmod>2026-12-30T07:44:26+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://fortune-gems-fl.onrender.com/shop.html?category=lockets</loc>
+       <lastmod>2026-12-30T07:44:26+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://fortune-gems-fl.onrender.com/product.html?slug=sacred-south-sea-pearl-ring</loc>
+       <lastmod>2026-12-30T07:50:28+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://fortune-gems-fl.onrender.com/shop.html?category=rings</loc>
+       <lastmod>2026-12-30T07:44:26+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://fortune-gems-fl.onrender.com/shop.html?zodiac=Leo</loc>
+       <lastmod>2026-12-30T07:44:26+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://fortune-gems-fl.onrender.com/blogs.html</loc>
+       <lastmod>2026-12-30T07:44:26+00:00</lastmod>
+       <priority>0.8000</priority>
+  </url>
+  <url>
+       <loc>https://fortune-gems-fl.onrender.com/index.html</loc>
+       <lastmod>2026-12-30T07:44:26+00:00</lastmod>
+       <priority>0.6400</priority>
+  </url>
+</urlset>
